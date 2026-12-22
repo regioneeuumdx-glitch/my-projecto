@@ -3,123 +3,163 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Una Navidad para Camila ❤️</title>
+<title>Para Camila | Una Navidad especial</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { scroll-behavior: smooth; }
 
 body {
-  margin: 0;
   font-family: Georgia, serif;
   background: #080f20;
-  color: #fff;
-  text-align: center;
+  color: #f5f0e7;
   overflow-x: hidden;
+  text-align: center;
 }
 
 .snow {
   position: fixed;
   top: -20px;
+  z-index: 10;
   color: white;
   pointer-events: none;
-  z-index: 5;
-  animation: fall linear infinite;
+  animation: snowFall linear infinite;
 }
 
-@keyframes fall {
-  to { transform: translateY(110vh); }
+@keyframes snowFall {
+  to { transform: translateY(110vh) rotate(360deg); }
 }
 
 header {
   min-height: 100vh;
   display: flex;
-  flex-direction: column;
   justify-content: center;
   align-items: center;
+  flex-direction: column;
   padding: 30px 20px;
   background:
-    radial-gradient(ellipse at top, #253b60, transparent 65%),
-    linear-gradient(#101d35, #080f20);
+    radial-gradient(ellipse at 50% 30%, #263c62 0%, transparent 65%),
+    linear-gradient(160deg,#111d37,#080f20);
 }
 
-.tag {
-  color: #e9c982;
-  letter-spacing: 4px;
-  font-size: 12px;
+.stars {
+  color: #e9ca89;
+  letter-spacing: 8px;
+  margin-bottom: 25px;
 }
 
 h1 {
-  font-size: clamp(38px, 8vw, 65px);
-  color: #f3dca7;
+  color: #f1d8a2;
+  font-size: clamp(40px,8vw,72px);
   margin: 20px 0;
-}
-
-.subtitle {
-  max-width: 500px;
-  line-height: 1.8;
-  color: #d6deef;
-  font-size: 17px;
-}
-
-button {
-  border: 1px solid #d8b976;
-  background: #d8b976;
-  color: #10182b;
-  padding: 14px 25px;
-  border-radius: 30px;
-  cursor: pointer;
-  font-size: 15px;
-  margin: 12px;
-}
-
-section {
-  padding: 65px 20px;
-  max-width: 850px;
-  margin: auto;
+  text-shadow: 0 0 30px #b99554;
 }
 
 h2 {
-  color: #e9cb8d;
-  font-size: 30px;
+  color: #e9cb91;
+  font-size: 29px;
+  margin-bottom: 20px;
 }
 
-p {
+.subtitle {
+  color: #dce3f1;
+  max-width: 580px;
   line-height: 1.9;
-  color: #d8dfed;
+  font-size: 17px;
+  margin: 15px auto 25px;
+}
+
+button {
+  border: 1px solid #dfc183;
+  background: #dfc183;
+  color: #10182b;
+  border-radius: 30px;
+  padding: 14px 25px;
+  font-size: 15px;
+  font-family: Georgia,serif;
+  cursor: pointer;
+  margin: 10px;
+  transition: .3s;
+}
+
+button:hover {
+  transform: scale(1.05);
+  background: #f4dfa9;
+}
+
+section {
+  padding: 75px 20px;
+  max-width: 900px;
+  margin: auto;
 }
 
 .card {
-  background: #15213a;
-  border: 1px solid #34415d;
-  border-radius: 18px;
-  padding: 25px;
-  margin: 20px auto;
-  max-width: 600px;
+  background: linear-gradient(145deg,#172641,#101b30);
+  border: 1px solid #45516b;
+  border-radius: 20px;
+  padding: 30px;
+  max-width: 650px;
+  margin: 25px auto;
+  box-shadow: 0 10px 35px #0004;
 }
+
+p {
+  color: #dce3ef;
+  line-height: 2;
+  font-size: 16px;
+  margin: 13px 0;
+}
+
+.gold { color: #e9cb91; }
 
 .gallery {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-  margin-top: 25px;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 15px;
+  margin-top: 30px;
 }
 
 .photo {
-  min-height: 190px;
-  border: 1px dashed #c7aa72;
   border-radius: 15px;
-  background: #17243d;
-  display: flex;
-  justify-content: center;
-  align-items: center;
   overflow: hidden;
-  color: #e9cb8d;
+  border: 1px solid #9e8050;
+  background: #17243c;
+  min-height: 190px;
 }
 
 .photo img {
   width: 100%;
-  height: 190px;
+  height: 220px;
   object-fit: cover;
+  display: block;
+}
+
+.photo span {
+  display: block;
+  padding: 12px;
+  color: #e9cb91;
+  font-size: 13px;
+}
+
+.phrases {
+  display: grid;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.phrase {
+  padding: 23px;
+  border-radius: 15px;
+  background: #14213a;
+  border: 1px solid #394a68;
+  line-height: 1.9;
+  color: #f1e4c7;
+  font-style: italic;
 }
 
 .letter {
@@ -136,139 +176,456 @@ p {
 }
 
 .gift {
-  font-size: 85px;
+  font-size: 90px;
   cursor: pointer;
   display: inline-block;
-  transition: transform .3s;
+  animation: giftFloat 2s infinite ease-in-out;
 }
 
-.gift:hover { transform: scale(1.15); }
+@keyframes giftFloat {
+  50% { transform: translateY(-12px); }
+}
+
+.final-message {
+  background: radial-gradient(ellipse,#263c60,#10182b);
+  border: 1px solid #c5a56a;
+  border-radius: 20px;
+  padding: 35px 25px;
+}
 
 footer {
+  border-top: 1px solid #34415d;
   padding: 35px 15px;
-  color: #d7c18f;
-  border-top: 1px solid #273650;
+  color: #d6bd89;
+  line-height: 2;
 }
 
-@media(max-width: 500px) {
-  .gallery { grid-template-columns: 1fr 1fr; }
-  .photo, .photo img { min-height: 140px; height: 140px; }
+@media(max-width:550px) {
+  .gallery { gap: 9px; }
+  .photo { min-height: 140px; }
+  .photo img { height: 150px; }
+  .card { padding: 22px; }
 }
 </style>
 </head>
 
 <body>
 
+<!-- PORTADA -->
+
 <header>
-  <div class="tag">✦ NAVIDAD 2026 ✦</div>
-  <h1>Una Navidad especial</h1>
-  <h2>Para Camila ♡</h2>
+  <div class="stars">✦ ✧ ✦ ✧ ✦</div>
+
+  <p class="gold">NAVIDAD 2026</p>
+
+  <h1>Para Camila</h1>
+
+  <h2>Una personita especial ♡</h2>
+
   <p class="subtitle">
-    Hay personas que hacen que los días sean un poquito más bonitos.
-    Esta pequeña sorpresa es para una de ellas.
+    Hay personas que llegan de una manera inesperada
+    y terminan dejando recuerdos muy bonitos.
+    Esta pequeña página es para una de ellas.
   </p>
-  <button onclick="document.getElementById('inicio').scrollIntoView({behavior:'smooth'})">
-    Abrir mi pequeño regalo ↓
+
+  <p class="gold">Con mucho cariño, Xavi.</p>
+
+  <button onclick="document.getElementById('bienvenida').scrollIntoView()">
+    Abrir tu regalo 🎁
   </button>
 </header>
 
-<section id="inicio">
-  <h2>🎄 Un pequeño detalle para ti</h2>
+
+<!-- BIENVENIDA -->
+
+<section id="bienvenida">
+  <h2>Un pequeño regalo para ti ♡</h2>
+
+  <div class="card">
+    <p>Hola, Cami. ❤️</p>
+
+    <p>
+      Quizás te preguntes qué es todo esto.
+      Bueno, quería hacer algo diferente esta Navidad.
+      Algo que no pudiera comprar en una tienda,
+      sino que pudiera crear con mis propias manos,
+      tiempo y un poquito de cariño.
+    </p>
+
+    <p>
+      Quería dedicarte un pequeño espacio,
+      porque hay personas que merecen recibir
+      detalles bonitos simplemente por ser quienes son.
+    </p>
+
+    <p>
+      Y tú eres una de esas personas.
+    </p>
+
+    <p class="gold">
+      Espero que disfrutes este pequeño regalo. ✨
+    </p>
+  </div>
+</section>
+
+
+<!-- SOBRE ELLA -->
+
+<section>
+  <h2>¿Sabes qué es lo bonito de ti?</h2>
+
   <div class="card">
     <p>
-      Hola, Camila. Quería preparar algo diferente esta Navidad.
-      No es un regalo que puedas sostener con las manos,
-      pero sí uno en el que puedo dejar algunas palabras,
-      fotografías y pequeños detalles.
+      Me gusta esa creatividad que tienes,
+      esa habilidad para hacer manualidades
+      y convertir materiales sencillos en cosas preciosas.
     </p>
+
     <p>
-      Espero que al recorrer esta página encuentres
-      un motivo para sonreír. ♡
+      Me encanta que tengas tus propios gustos,
+      que disfrutes tus videojuegos,
+      tus animes, tus pequeños pasatiempos
+      y todas esas cosas que forman parte de ti.
+    </p>
+
+    <p>
+      También recuerdo aquellos stickers que fueron
+      parte de nuestra primera conversación.
+      Quién diría que algo tan pequeño
+      terminaría dando comienzo a tantos momentos.
+    </p>
+
+    <p>
+      Me gustan tus ocurrencias, tus conversaciones,
+      tus risas y esa manera tan tuya de ser.
+    </p>
+
+    <p class="gold">
+      No necesitas parecerte a nadie.
+      Tu propia esencia ya tiene algo especial.
     </p>
   </div>
 </section>
 
+
+<!-- SONRISA -->
+
 <section>
-  <h2>📸 Pequeños recuerdos</h2>
-  <p>Algunos momentos que merecen quedarse guardados.</p>
+  <h2>Y esa sonrisa tuya... ❤️</h2>
+
+  <div class="card">
+    <p>
+      Si hay algo que debo confesarte,
+      es que nunca he podido resistirme
+      a tu hermosa sonrisa.
+    </p>
+
+    <p>
+      No sé cómo explicarlo exactamente,
+      pero tiene algo que consigue llamar mi atención
+      incluso cuando no estoy buscando nada.
+    </p>
+
+    <p>
+      Es de esas sonrisas que uno quisiera
+      seguir viendo muchas veces,
+      no porque tenga una explicación,
+      sino simplemente porque es bonita.
+    </p>
+
+    <p>
+      Y ojalá nunca te falten motivos para sonreír.
+    </p>
+
+    <p class="gold">
+      Porque tu sonrisa es uno de esos detalles
+      que hacen que seas inolvidable para mí.
+    </p>
+  </div>
+</section>
+
+
+<!-- GALERÍA -->
+
+<section>
+  <h2>Nuestros pequeños recuerdos 📸</h2>
+
+  <p>
+    Algunos espacios para guardar fotografías
+    de momentos que merecen ser recordados.
+  </p>
 
   <div class="gallery">
-    <div class="photo">Tu fotografía 1</div>
-    <div class="photo">Tu fotografía 2</div>
-    <div class="photo">Tu fotografía 3</div>
-    <div class="photo">Tu fotografía 4</div>
+
+    <div class="photo">
+      <img src="foto1.jpg" alt="Nuestro recuerdo 1">
+      <span>Un recuerdo especial ♡</span>
+    </div>
+
+    <div class="photo">
+      <img src="foto2.jpg" alt="Nuestro recuerdo 2">
+      <span>Momentos bonitos ✨</span>
+    </div>
+
+    <div class="photo">
+      <img src="foto3.jpg" alt="Nuestro recuerdo 3">
+      <span>Pequeñas sonrisas ❤️</span>
+    </div>
+
+    <div class="photo">
+      <img src="foto4.jpg" alt="Nuestro recuerdo 4">
+      <span>Algo para recordar 🌙</span>
+    </div>
+
+    <div class="photo">
+      <img src="foto5.jpg" alt="Nuestro recuerdo 5">
+      <span>Un instante especial</span>
+    </div>
+
+    <div class="photo">
+      <img src="foto6.jpg" alt="Nuestro recuerdo 6">
+      <span>Siempre con cariño ♡</span>
+    </div>
+
   </div>
-  <p style="font-size:12px;color:#aab5c9">
-    Puedes reemplazar estos espacios por fotografías especiales.
-  </p>
 </section>
 
+
+<!-- FRASES -->
+
 <section>
-  <h2>💌 Una carta para ti</h2>
-  <p>Hay algo que quiero dejar escrito...</p>
+  <h2>Unas palabras para ti 🌷</h2>
+
+  <div class="phrases">
+
+    <div class="phrase">
+      Nunca olvides lo increíble que eres,
+      incluso en aquellos días en los que tú misma no puedas verlo.
+    </div>
+
+    <div class="phrase">
+      Me encanta tu creatividad,
+      tu manera de hacer cosas bonitas
+      y esa esencia tan tuya que te distingue.
+    </div>
+
+    <div class="phrase">
+      Ojalá la vida siempre te regale razones
+      para reír con esa sonrisa que tanto me encanta.
+    </div>
+
+    <div class="phrase">
+      No permitas que las dificultades,
+      las malas experiencias ni las palabras de otras personas
+      apaguen esa luz tan hermosa que llevas dentro.
+    </div>
+
+    <div class="phrase">
+      Mereces momentos tranquilos,
+      personas sinceras, sueños cumplidos
+      y muchísima felicidad.
+    </div>
+
+    <div class="phrase">
+      Si alguna vez olvidas lo especial que eres,
+      recuerda que el mundo también tiene
+      pequeños detalles bonitos gracias a personas como tú.
+    </div>
+
+  </div>
+</section>
+
+
+<!-- CARTA -->
+
+<section>
+  <h2>Una carta escrita para ti 💌</h2>
+
+  <p>
+    Hay algunas palabras que quería dejarte
+    en este pequeño regalo.
+  </p>
 
   <button onclick="document.getElementById('carta').classList.toggle('show')">
     Abrir mi carta ♡
   </button>
 
   <div class="card letter" id="carta">
+
     <p>Querida Camila:</p>
+
     <p>
-      En esta Navidad quería regalarte algo hecho por mí.
-      Quizás no sea el regalo más grande ni el más costoso,
-      pero cada detalle de esta página está aquí porque
-      quería dedicarte un espacio especial.
+      No sabía exactamente cómo comenzar esta carta,
+      pero creo que lo mejor es hacerlo siendo sincero.
     </p>
+
     <p>
-      Gracias por los momentos compartidos, las sonrisas,
-      las conversaciones y todos esos pequeños recuerdos
-      que hicieron especiales algunos de mis días.
+      Me alegra haber coincidido contigo.
+      A veces las cosas más bonitas comienzan
+      de maneras bastante inesperadas,
+      y nuestra historia empezó con algo tan sencillo
+      como una conversación sobre stickers.
     </p>
+
     <p>
-      Deseo que tengas una Navidad llena de tranquilidad,
-      alegría y personas que te quieran mucho.
-      Que nunca te falten motivos para sonreír.
+      Después llegaron las conversaciones,
+      las llamadas, los juegos,
+      las salidas y todos esos pequeños momentos
+      que hoy guardo con mucho cariño.
     </p>
-    <p style="text-align:right;color:#e9cb8d">
-      Con mucho cariño. ♡
+
+    <p>
+      He tenido la oportunidad de conocer algunas
+      de tus facetas y descubrir lo creativa que eres,
+      lo mucho que te gustan tus pasatiempos
+      y la dedicación que pones en las cosas que haces.
     </p>
+
+    <p>
+      Y, por supuesto, está tu sonrisa.
+      Esa hermosa sonrisa a la que sinceramente
+      no puedo resistirme.
+      No sé si alguna vez te he explicado cuánto me gusta,
+      pero espero que nunca tengas razones
+      para dejar de compartirla con el mundo.
+    </p>
+
+    <p>
+      Quiero que seas feliz, Cami.
+      Que puedas cumplir tus sueños,
+      que disfrutes las cosas que te apasionan,
+      que conozcas lugares bonitos,
+      que recibas mucho cariño
+      y que tengas personas que sepan valorar
+      lo maravillosa que eres.
+    </p>
+
+    <p>
+      Y, sobre todo, deseo que nadie nunca apague
+      ese brillo tan hermoso que tienes.
+      Que ninguna tristeza, decepción o dificultad
+      te haga olvidar la persona tan especial que eres.
+    </p>
+
+    <p>
+      No tienes que ser perfecta,
+      no tienes que demostrarle nada a nadie
+      y tampoco tienes que cambiar tu esencia
+      para merecer cosas bonitas.
+      Simplemente sigue siendo tú.
+    </p>
+
+    <p>
+      Gracias por los momentos compartidos,
+      por las sonrisas y por todos esos pequeños recuerdos
+      que me llevo con mucho cariño.
+    </p>
+
+    <p>
+      Espero que esta Navidad te encuentre rodeada
+      de tranquilidad, alegría y mucho amor.
+      Que el próximo año venga cargado de oportunidades,
+      sueños cumplidos y motivos para sonreír.
+    </p>
+
+    <p class="gold">
+      Nunca dejes de brillar, Camila.
+      Hay luces que hacen más bonito el mundo,
+      y la tuya es una de ellas.
+    </p>
+
+    <p style="text-align:right;color:#e9cb91">
+      Con muchísimo cariño,<br>
+      Xavi. ❤️
+    </p>
+
   </div>
 </section>
 
-<section>
-  <h2>🎁 Una pequeña sorpresa</h2>
-  <p>Hay algo esperando a que lo descubras...</p>
 
-  <div class="gift" onclick="document.getElementById('sorpresa').classList.toggle('show')">
+<!-- REGALO FINAL -->
+
+<section>
+  <h2>Una última sorpresita 🎁</h2>
+
+  <p>
+    Antes de terminar este pequeño recorrido,
+    hay algo que quiero regalarte.
+  </p>
+
+  <div class="gift" onclick="abrirRegalo()">
     🎁
   </div>
 
   <div class="card letter" id="sorpresa">
-    <h2>¡Feliz Navidad, Camila! ❤️</h2>
+
+    <h2>¡Feliz Navidad, Camila! 🎄</h2>
+
     <p>
-      Espero que esta pequeña sorpresa te haya sacado
-      una sonrisa. Nunca dejes de brillar.
+      Deseo de todo corazón que seas muy feliz.
     </p>
-    <p>✨🎄❄️</p>
+
+    <p>
+      Que nunca te falten abrazos sinceros,
+      personas que te quieran bonito,
+      proyectos que te emocionen,
+      juegos que te diviertan
+      y momentos que te hagan reír hasta que te duela la barriga.
+    </p>
+
+    <p>
+      Sigue creando, soñando, jugando,
+      haciendo tus manualidades
+      y disfrutando de todas esas pequeñas cosas
+      que hacen que seas tú.
+    </p>
+
+    <p class="gold">
+      Y por favor, nunca dejes que nadie
+      apague esa hermosa luz que llevas dentro.
+    </p>
+
+    <h2>Tu sonrisa merece brillar siempre. ❤️</h2>
+
+    <p style="color:#e9cb91">
+      Con cariño, Xavi.
+    </p>
+
   </div>
 </section>
 
+
 <footer>
-  Hecho con cariño ♡<br>
-  Navidad 2026
+  <p class="gold">✦ Navidad 2026 ✦</p>
+
+  <p>
+    Un pequeño regalo hecho con cariño,
+    pensando en alguien especial.
+  </p>
+
+  <p>Para Camila, de parte de Xavi. ❤️</p>
 </footer>
 
+
 <script>
-for(let i=0;i<35;i++){
-  let s=document.createElement('div');
-  s.className='snow';
-  s.innerHTML='❄';
-  s.style.left=Math.random()*100+'vw';
-  s.style.animationDuration=(5+Math.random()*9)+'s';
-  s.style.animationDelay=Math.random()*8+'s';
-  s.style.fontSize=(8+Math.random()*14)+'px';
-  document.body.appendChild(s);
+
+// Nieve animada
+for(let i=0;i<45;i++){
+  const snow=document.createElement('div');
+  snow.className='snow';
+  snow.innerHTML='❄';
+  snow.style.left=Math.random()*100+'vw';
+  snow.style.animationDuration=(5+Math.random()*10)+'s';
+  snow.style.animationDelay=Math.random()*10+'s';
+  snow.style.fontSize=(9+Math.random()*14)+'px';
+  document.body.appendChild(snow);
 }
+
+// Abrir regalo
+function abrirRegalo(){
+  document.getElementById('sorpresa').classList.toggle('show');
+}
+
 </script>
 
 </body>
