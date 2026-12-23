@@ -162,7 +162,7 @@ p {
   font-style: italic;
 }
 
-/* FONDO DEL POLO NORTE EN LAS CARTAS */
+/* CARTA CON AMBIENTE DEL POLO NORTE */
 
 .letter {
   display: none;
@@ -178,8 +178,6 @@ p {
   box-shadow: 0 0 25px #9edaff55, 0 10px 35px #0006;
 }
 
-/* Santa Claus y el paisaje del Polo Norte */
-
 .letter::before {
   content: "🎅🏻       🦌 🛷\A\A     🎄  🏠  🎄";
   white-space: pre;
@@ -194,8 +192,6 @@ p {
   filter: drop-shadow(0 3px 4px #10294b);
   pointer-events: none;
 }
-
-/* Nieve cayendo por toda la carta */
 
 .letter::after {
   content: "";
@@ -218,15 +214,9 @@ p {
 }
 
 @keyframes letterSnow {
-  from {
-    transform: translateY(0);
-  }
-  to {
-    transform: translateY(220px);
-  }
+  from { transform: translateY(0); }
+  to { transform: translateY(220px); }
 }
-
-/* Mantiene el texto por encima del paisaje */
 
 .letter > * {
   position: relative;
@@ -234,14 +224,8 @@ p {
   text-shadow: 0 1px 3px #09213b;
 }
 
-.letter p {
-  color: #f4faff;
-}
-
-.letter .gold {
-  color: #ffe5a6;
-  font-weight: bold;
-}
+.letter p { color: #f4faff; }
+.letter .gold { color: #ffe5a6; font-weight: bold; }
 
 .letter.show { display: block; }
 
@@ -291,9 +275,9 @@ footer {
 <header>
   <div class="stars">✦ ✧ ✦ ✧ ✦</div>
 
-  <p class="gold">FELIZ NAVIDAD 2026</p>
+  <p class="gold">NAVIDAD 2026</p>
 
-  <h1>Para Cam</h1>
+  <h1>Para Camila</h1>
 
   <h2>Una personita especial ♡</h2>
 
@@ -317,7 +301,7 @@ footer {
   <h2>Un pequeño regalo para ti ♡</h2>
 
   <div class="card">
-    <p>Hola, Cam. ❤️</p>
+    <p>Hola, Cami. ❤️</p>
 
     <p>
       Quizás te preguntes qué es todo esto.
@@ -392,7 +376,7 @@ footer {
     <p>
       Si hay algo que debo confesarte,
       es que nunca he podido resistirme
-      a tu hermosa sonrisa aunque ya te lo dije jsjs.
+      a tu hermosa sonrisa.
     </p>
 
     <p>
@@ -420,42 +404,50 @@ footer {
 </section>
 
 
-
 <!-- GALERÍA -->
 
 <section>
-  <h2>Algunos recuerdos tuyos jsjs 📸</h2>
+  <h2>Nuestros pequeños recuerdos 📸</h2>
 
   <p>
-    Algunos momentos merecen quedarse guardados
-    para poder recordarlos con una sonrisa.
+    Algunos espacios para guardar fotografías
+    de momentos que merecen ser recordados.
   </p>
 
   <div class="gallery">
 
     <div class="photo">
-      <img src="cam%201.jpeg" alt="Camila, fotografía 1">
-      <span>Tu y tu brauler favorito xD js </span>
+      <img src="foto1.jpg" alt="Nuestro recuerdo 1">
+      <span>Un recuerdo especial ♡</span>
     </div>
 
     <div class="photo">
-      <img src="cam%202.jpeg" alt="Camila, fotografía 2">
-      <span>Una foto tuya que use para la taza jsjs ✨</span>
+      <img src="foto2.jpg" alt="Nuestro recuerdo 2">
+      <span>Momentos bonitos ✨</span>
     </div>
 
     <div class="photo">
-      <img src="cam%203.jpeg" alt="Camila, fotografía 3">
-      <span>La foto que hiciste un poster y me diste xD </span>
+      <img src="foto3.jpg" alt="Nuestro recuerdo 3">
+      <span>Pequeñas sonrisas ❤️</span>
     </div>
 
     <div class="photo">
-      <img src="cam%204.jpeg" alt="Camila, fotografía 4">
-      <span>Otra foto para la tazita jsjs 🌷</span>
+      <img src="foto4.jpg" alt="Nuestro recuerdo 4">
+      <span>Algo para recordar 🌙</span>
+    </div>
+
+    <div class="photo">
+      <img src="foto5.jpg" alt="Nuestro recuerdo 5">
+      <span>Un instante especial</span>
+    </div>
+
+    <div class="photo">
+      <img src="foto6.jpg" alt="Nuestro recuerdo 6">
+      <span>Siempre con cariño ♡</span>
     </div>
 
   </div>
 </section>
-
 
 
 <!-- FRASES -->
@@ -478,7 +470,7 @@ footer {
 
     <div class="phrase">
       Ojalá la vida siempre te regale razones
-      para reír con esa sonrisa que me deja sin palabras.
+      para reír con esa sonrisa que tanto me encanta.
     </div>
 
     <div class="phrase">
@@ -506,7 +498,7 @@ footer {
 <!-- CARTA -->
 
 <section>
-  <h2>Una carta escrita para ti de mi jsjs </h2>
+  <h2>Una carta escrita para ti 💌</h2>
 
   <p>
     Hay algunas palabras que quería dejarte
@@ -519,6 +511,40 @@ footer {
 
   <div class="card letter" id="carta">
 
+    <!-- CANCIÓN DEDICADA -->
+
+    <h2 style="text-align:center;">Una canción para ti 🎶</h2>
+
+    <p style="text-align:center;">
+      Hay una canción que quería compartir contigo.
+    </p>
+
+    <p>
+      Elegí esta canción porque hay algo especial en ella para mí.
+      Fue la canción que te dediqué aquella vez mientras tocaba mi guitarra,
+      aunque solo haya sido un pequeño fragmento.
+      Quizás para ti fue un instante sencillo, pero para mí se convirtió
+      en un recuerdo bonito que quería guardar.
+      Por eso quise que también formara parte de este pequeño regalo.
+    </p>
+
+    <div style="text-align:center; margin:20px 0;">
+      <button id="botonMusica" onclick="reproducirMusica()">
+        Escuchar nuestra canción ♡
+      </button>
+    </div>
+
+    <audio id="musicaCarta" loop>
+      <source src="AIRBAG%20-%20NUNCA%20LO%20OLVIDES.mp3" type="audio/mpeg">
+      Tu navegador no puede reproducir este audio.
+    </audio>
+
+    <p style="text-align:center; color:#ffe5a6;">
+      Airbag — Nunca lo olvides ❤️
+    </p>
+
+    <hr style="border:0; border-top:1px solid #d9efff; margin:25px 0;">
+
     <p>Querida Camila:</p>
 
     <p>
@@ -527,7 +553,7 @@ footer {
     </p>
 
     <p>
-      Me alegra haberte conocido.
+      Me alegra haber coincidido contigo.
       A veces las cosas más bonitas comienzan
       de maneras bastante inesperadas,
       y nuestra historia empezó con algo tan sencillo
@@ -558,7 +584,7 @@ footer {
     </p>
 
     <p>
-      Quiero que seas feliz, Cam.
+      Quiero que seas feliz, Cami.
       Que puedas cumplir tus sueños,
       que disfrutes las cosas que te apasionan,
       que conozcas lugares bonitos,
@@ -596,7 +622,7 @@ footer {
     </p>
 
     <p class="gold">
-      Nunca dejes de brillar, Cam.
+      Nunca dejes de brillar, Camila.
       Hay luces que hacen más bonito el mundo,
       y la tuya es una de ellas.
     </p>
@@ -626,7 +652,7 @@ footer {
 
   <div class="card letter" id="sorpresa">
 
-    <h2>¡Feliz Navidad, Cam! 🎄</h2>
+    <h2>¡Feliz Navidad, Camila! 🎄</h2>
 
     <p>
       Deseo de todo corazón que seas muy feliz.
@@ -663,14 +689,14 @@ footer {
 
 
 <footer>
-  <p class="gold">✦ FELIZ NAVIDAD 2026 ✦</p>
+  <p class="gold">✦ Navidad 2026 ✦</p>
 
   <p>
     Un pequeño regalo hecho con cariño,
     pensando en alguien especial.
   </p>
 
-  <p>Para Camila, de parte de Xavi XD. ❤️</p>
+  <p>Para Camila, de parte de Xavi. ❤️</p>
 </footer>
 
 
@@ -691,6 +717,24 @@ for(let i=0;i<45;i++){
 // Abrir regalo
 function abrirRegalo(){
   document.getElementById('sorpresa').classList.toggle('show');
+}
+
+// Reproducir o pausar la canción
+async function reproducirMusica(){
+  const musica = document.getElementById('musicaCarta');
+  const boton = document.getElementById('botonMusica');
+
+  if(musica.paused){
+    try {
+      await musica.play();
+      boton.textContent = 'Pausar canción ⏸';
+    } catch(error) {
+      boton.textContent = 'No se pudo reproducir la canción';
+    }
+  } else {
+    musica.pause();
+    boton.textContent = 'Escuchar nuestra canción ♡';
+  }
 }
 
 </script>
