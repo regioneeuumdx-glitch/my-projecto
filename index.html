@@ -270,12 +270,24 @@ footer {
 
 <body>
 
+<!-- REPRODUCTOR DE MÚSICA: PERMANECE ACTIVO EN TODA LA PÁGINA -->
+
+<audio id="musicaCarta" loop>
+  <source src="AIRBAG%20-%20NUNCA%20LO%20OLVIDES.mp3" type="audio/mpeg">
+  Tu navegador no puede reproducir este audio.
+</audio>
+
+
 <!-- PORTADA -->
 
 <header>
   <div class="stars">✦ ✧ ✦ ✧ ✦</div>
 
   <p class="gold">FELIZ NAVIDAD 2026</p>
+
+  <button id="botonMusica" onclick="reproducirMusica()">
+    ▶ Reproducir canción ♡
+  </button>
 
   <h1>Para Cam</h1>
 
@@ -417,33 +429,23 @@ footer {
   <div class="gallery">
 
     <div class="photo">
-      <img src="foto1.jpg" alt="Nuestro recuerdo 1">
+      <img src="cam%201.jpeg" alt="Nuestro recuerdo 1">
       <span>Un recuerdo especial ♡</span>
     </div>
 
     <div class="photo">
-      <img src="foto2.jpg" alt="Nuestro recuerdo 2">
+      <img src="cam%202.jpeg" alt="Nuestro recuerdo 2">
       <span>Momentos bonitos ✨</span>
     </div>
 
     <div class="photo">
-      <img src="foto3.jpg" alt="Nuestro recuerdo 3">
+      <img src="cam%203.jpeg" alt="Nuestro recuerdo 3">
       <span>Pequeñas sonrisas ❤️</span>
     </div>
 
     <div class="photo">
-      <img src="foto4.jpg" alt="Nuestro recuerdo 4">
+      <img src="cam%204.jpeg" alt="Nuestro recuerdo 4">
       <span>Algo para recordar 🌙</span>
-    </div>
-
-    <div class="photo">
-      <img src="foto5.jpg" alt="Nuestro recuerdo 5">
-      <span>Un instante especial</span>
-    </div>
-
-    <div class="photo">
-      <img src="foto6.jpg" alt="Nuestro recuerdo 6">
-      <span>Siempre con cariño ♡</span>
     </div>
 
   </div>
@@ -527,17 +529,6 @@ footer {
       en un recuerdo bonito que quería guardar.
       Por eso quise que también formara parte de este pequeño regalo.
     </p>
-
-    <div style="text-align:center; margin:20px 0;">
-      <button id="botonMusica" onclick="reproducirMusica()">
-        Escuchar nuestra canción ♡
-      </button>
-    </div>
-
-    <audio id="musicaCarta" loop>
-      <source src="AIRBAG%20-%20NUNCA%20LO%20OLVIDES.mp3" type="audio/mpeg">
-      Tu navegador no puede reproducir este audio.
-    </audio>
 
     <p style="text-align:center; color:#ffe5a6;">
       Airbag — Nunca lo olvides ❤️
@@ -727,13 +718,13 @@ async function reproducirMusica(){
   if(musica.paused){
     try {
       await musica.play();
-      boton.textContent = 'Pausar canción ⏸';
+      boton.textContent = '⏸ Pausar canción';
     } catch(error) {
       boton.textContent = 'No se pudo reproducir la canción';
     }
   } else {
     musica.pause();
-    boton.textContent = 'Escuchar nuestra canción ♡';
+    boton.textContent = '▶ Reproducir canción ♡';
   }
 }
 
