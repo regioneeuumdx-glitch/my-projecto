@@ -162,10 +162,85 @@ p {
   font-style: italic;
 }
 
+/* FONDO DEL POLO NORTE EN LAS CARTAS */
+
 .letter {
   display: none;
   text-align: left;
   animation: appear .8s ease;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 100%, #d8f1ff 0%, transparent 35%),
+    linear-gradient(180deg, #102e59 0%, #1d5684 55%, #a9d8ed 100%);
+  border: 2px solid #d9efff;
+  box-shadow: 0 0 25px #9edaff55, 0 10px 35px #0006;
+}
+
+/* Santa Claus y el paisaje del Polo Norte */
+
+.letter::before {
+  content: "🎅🏻       🦌 🛷\A\A     🎄  🏠  🎄";
+  white-space: pre;
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  z-index: -1;
+  font-size: clamp(19px, 4vw, 30px);
+  line-height: 1.35;
+  text-align: center;
+  opacity: .9;
+  filter: drop-shadow(0 3px 4px #10294b);
+  pointer-events: none;
+}
+
+/* Nieve cayendo por toda la carta */
+
+.letter::after {
+  content: "";
+  position: absolute;
+  inset: -100px 0 0;
+  z-index: 2;
+  pointer-events: none;
+  background-image:
+    radial-gradient(3px 3px at 20px 30px, white 99%, transparent),
+    radial-gradient(2px 2px at 80px 120px, white 99%, transparent),
+    radial-gradient(4px 4px at 150px 70px, white 99%, transparent),
+    radial-gradient(2px 2px at 220px 160px, white 99%, transparent),
+    radial-gradient(3px 3px at 300px 40px, white 99%, transparent),
+    radial-gradient(2px 2px at 370px 130px, white 99%, transparent),
+    radial-gradient(4px 4px at 430px 90px, white 99%, transparent),
+    radial-gradient(2px 2px at 500px 180px, white 99%, transparent);
+  background-size: 550px 220px;
+  animation: letterSnow 7s linear infinite;
+  opacity: .85;
+}
+
+@keyframes letterSnow {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(220px);
+  }
+}
+
+/* Mantiene el texto por encima del paisaje */
+
+.letter > * {
+  position: relative;
+  z-index: 3;
+  text-shadow: 0 1px 3px #09213b;
+}
+
+.letter p {
+  color: #f4faff;
+}
+
+.letter .gold {
+  color: #ffe5a6;
+  font-weight: bold;
 }
 
 .letter.show { display: block; }
